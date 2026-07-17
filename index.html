@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hydrangea Navbar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- reusable hydrangea bloom symbol (a single flower cluster built from many 4-petal florets) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="hydrangeaBloom" viewBox="-50 -50 100 100">
+<g class="floret-unit"><circle class="petal c1" cx="11.3" cy="0.0" r="4.9"/><circle class="petal c1" cx="6.4" cy="4.9" r="4.9"/><circle class="petal c1" cx="1.5" cy="0.0" r="4.9"/><circle class="petal c1" cx="6.4" cy="-4.9" r="4.9"/><circle class="petal-core" cx="6.4" cy="0.0" r="2.7"/></g>
+<g class="floret-unit"><circle class="petal c2" cx="-4.4" cy="10.3" r="4.6"/><circle class="petal c2" cx="-10.9" cy="11.2" r="4.6"/><circle class="petal c2" cx="-11.9" cy="4.7" r="4.6"/><circle class="petal c2" cx="-5.4" cy="3.8" r="4.6"/><circle class="petal-core" cx="-8.1" cy="7.5" r="2.5"/></g>
+<g class="floret-unit"><circle class="petal c3" cx="2.5" cy="-9.9" r="4.5"/><circle class="petal c3" cx="-3.0" cy="-13.0" r="4.5"/><circle class="petal c3" cx="0.0" cy="-18.5" r="4.5"/><circle class="petal c3" cx="5.5" cy="-15.4" r="4.5"/><circle class="petal-core" cx="1.2" cy="-14.2" r="2.4"/></g>
+<g class="floret-unit"><circle class="petal c4" cx="8.7" cy="17.4" r="4.3"/><circle class="petal c4" cx="6.2" cy="11.8" r="4.3"/><circle class="petal c4" cx="11.8" cy="9.4" r="4.3"/><circle class="petal c4" cx="14.3" cy="14.9" r="4.3"/><circle class="petal-core" cx="10.3" cy="13.4" r="2.4"/></g>
+<g class="floret-unit"><circle class="petal c1" cx="-22.4" cy="-1.1" r="4.2"/><circle class="petal c1" cx="-21.1" cy="-6.9" r="4.2"/><circle class="petal c1" cx="-15.3" cy="-5.6" r="4.2"/><circle class="petal c1" cx="-16.6" cy="0.2" r="4.2"/><circle class="petal-core" cx="-18.8" cy="-3.3" r="2.3"/></g>
+<g class="floret-unit"><circle class="petal c2" cx="13.8" cy="-11.7" r="4.1"/><circle class="petal c2" cx="18.2" cy="-15.4" r="4.1"/><circle class="petal c2" cx="21.9" cy="-11.0" r="4.1"/><circle class="petal c2" cx="17.5" cy="-7.3" r="4.1"/><circle class="petal-core" cx="17.9" cy="-11.4" r="2.2"/></g>
+<g class="floret-unit"><circle class="petal c3" cx="-8.9" cy="19.6" r="4.0"/><circle class="petal c3" cx="-3.3" cy="19.3" r="4.0"/><circle class="petal c3" cx="-3.0" cy="24.9" r="4.0"/><circle class="petal c3" cx="-8.6" cy="25.2" r="4.0"/><circle class="petal-core" cx="-6.0" cy="22.2" r="2.2"/></g>
+<g class="floret-unit"><circle class="petal c4" cx="-12.1" cy="-25.7" r="3.9"/><circle class="petal c4" cx="-7.6" cy="-22.7" r="3.9"/><circle class="petal c4" cx="-10.6" cy="-18.1" r="3.9"/><circle class="petal c4" cx="-15.2" cy="-21.2" r="3.9"/><circle class="petal-core" cx="-11.4" cy="-21.9" r="2.1"/></g>
+<g class="floret-unit"><circle class="petal c1" cx="26.4" cy="5.6" r="3.8"/><circle class="petal c1" cx="28.1" cy="10.7" r="3.8"/><circle class="petal c1" cx="23.0" cy="12.4" r="3.8"/><circle class="petal c1" cx="21.3" cy="7.4" r="3.8"/><circle class="petal-core" cx="24.7" cy="9.0" r="2.1"/></g>
+<g class="floret-unit"><circle class="petal c2" cx="-22.4" cy="8.9" r="3.7"/><circle class="petal c2" cx="-24.0" cy="13.9" r="3.7"/><circle class="petal c2" cx="-29.0" cy="12.3" r="3.7"/><circle class="petal c2" cx="-27.4" cy="7.3" r="3.7"/><circle class="petal-core" cx="-25.7" cy="10.6" r="2.0"/></g>
+<g class="floret-unit"><circle class="petal c3" cx="16.0" cy="-25.8" r="3.6"/><circle class="petal c3" cx="11.8" cy="-22.9" r="3.6"/><circle class="petal c3" cx="8.8" cy="-27.1" r="3.6"/><circle class="petal c3" cx="13.0" cy="-30.0" r="3.6"/><circle class="petal-core" cx="12.4" cy="-26.5" r="2.0"/></g>
+<g class="floret-unit"><circle class="petal c4" cx="11.6" cy="31.8" r="3.5"/><circle class="petal c4" cx="6.6" cy="31.6" r="3.5"/><circle class="petal c4" cx="6.7" cy="26.6" r="3.5"/><circle class="petal c4" cx="11.7" cy="26.8" r="3.5"/><circle class="petal-core" cx="9.2" cy="29.2" r="1.9"/></g>
+<g class="floret-unit"><circle class="petal c1" cx="-27.2" cy="-12.5" r="3.5"/><circle class="petal c1" cx="-31.0" cy="-15.6" r="3.5"/><circle class="petal c1" cx="-28.0" cy="-19.4" r="3.5"/><circle class="petal c1" cx="-24.2" cy="-16.4" r="3.5"/><circle class="petal-core" cx="-27.6" cy="-16.0" r="1.9"/></g>
+<g class="floret-unit"><circle class="petal c2" cx="30.6" cy="-4.2" r="3.4"/><circle class="petal c2" cx="29.5" cy="-8.9" r="3.4"/><circle class="petal c2" cx="34.1" cy="-10.0" r="3.4"/><circle class="petal c2" cx="35.3" cy="-5.4" r="3.4"/><circle class="petal-core" cx="32.4" cy="-7.1" r="1.9"/></g>
+<g class="floret-unit"><circle class="petal c3" cx="-22.8" cy="29.3" r="3.3"/><circle class="petal c3" cx="-21.0" cy="25.0" r="3.3"/><circle class="petal c3" cx="-16.7" cy="26.9" r="3.3"/><circle class="petal c3" cx="-18.5" cy="31.2" r="3.3"/><circle class="petal-core" cx="-19.8" cy="28.1" r="1.8"/></g>
+<g class="floret-unit"><circle class="petal c4" cx="-7.7" cy="-36.1" r="3.3"/><circle class="petal c4" cx="-3.7" cy="-38.4" r="3.3"/><circle class="petal c4" cx="-1.4" cy="-34.4" r="3.3"/><circle class="petal c4" cx="-5.4" cy="-32.1" r="3.3"/><circle class="petal-core" cx="-4.6" cy="-35.2" r="1.8"/></g>
+<g class="floret-unit"><circle class="petal c1" cx="26.1" cy="21.1" r="3.2"/><circle class="petal c1" cx="30.5" cy="21.6" r="3.2"/><circle class="petal c1" cx="30.0" cy="26.1" r="3.2"/><circle class="petal c1" cx="25.5" cy="25.6" r="3.2"/><circle class="petal-core" cx="28.0" cy="23.6" r="1.8"/></g>
+<g class="floret-unit"><circle class="petal c2" cx="-37.8" cy="-1.6" r="3.1"/><circle class="petal c2" cx="-34.6" cy="1.5" r="3.1"/><circle class="petal c2" cx="-37.7" cy="4.7" r="3.1"/><circle class="petal c2" cx="-40.8" cy="1.6" r="3.1"/><circle class="petal-core" cx="-37.7" cy="1.6" r="1.7"/></g>
+<g class="floret-unit"><circle class="petal c3" cx="29.3" cy="-29.9" r="3.1"/><circle class="petal c3" cx="30.0" cy="-25.6" r="3.1"/><circle class="petal c3" cx="25.7" cy="-24.9" r="3.1"/><circle class="petal c3" cx="25.0" cy="-29.2" r="3.1"/><circle class="petal-core" cx="27.5" cy="-27.4" r="1.7"/></g>
+<g class="floret-unit"><circle class="petal c4" cx="1.0" cy="38.9" r="3.0"/><circle class="petal c4" cx="-1.0" cy="42.7" r="3.0"/><circle class="petal c4" cx="-4.7" cy="40.7" r="3.0"/><circle class="petal c4" cx="-2.7" cy="36.9" r="3.0"/><circle class="petal-core" cx="-1.8" cy="39.8" r="1.7"/></g>
+<g class="floret-unit"><circle class="petal c1" cx="-23.4" cy="-30.3" r="3.0"/><circle class="petal c1" cx="-27.2" cy="-28.6" r="3.0"/><circle class="petal c1" cx="-28.9" cy="-32.4" r="3.0"/><circle class="petal c1" cx="-25.2" cy="-34.1" r="3.0"/><circle class="petal-core" cx="-26.2" cy="-31.4" r="1.6"/></g>
+<g class="floret-unit"><circle class="petal c2" cx="43.0" cy="8.0" r="2.9"/><circle class="petal c2" cx="39.0" cy="7.2" r="2.9"/><circle class="petal c2" cx="39.9" cy="3.1" r="2.9"/><circle class="petal c2" cx="43.9" cy="4.0" r="2.9"/><circle class="petal-core" cx="41.5" cy="5.6" r="1.6"/></g>
+<g class="floret-unit"><circle class="petal c3" cx="-35.3" cy="27.3" r="2.8"/><circle class="petal c3" cx="-38.0" cy="24.2" r="2.8"/><circle class="petal c3" cx="-34.9" cy="21.6" r="2.8"/><circle class="petal c3" cx="-32.3" cy="24.6" r="2.8"/><circle class="petal-core" cx="-35.1" cy="24.4" r="1.6"/></g>
+<g class="floret-unit"><circle class="petal c4" cx="7.8" cy="-40.6" r="2.8"/><circle class="petal c4" cx="7.5" cy="-44.5" r="2.8"/><circle class="petal c4" cx="11.4" cy="-44.8" r="2.8"/><circle class="petal c4" cx="11.7" cy="-40.8" r="2.8"/><circle class="petal-core" cx="9.6" cy="-42.7" r="1.5"/></g>
+<g class="floret-unit"><circle class="petal c1" cx="19.5" cy="39.3" r="2.7"/><circle class="petal c1" cx="21.6" cy="36.1" r="2.7"/><circle class="petal c1" cx="24.9" cy="38.2" r="2.7"/><circle class="petal c1" cx="22.8" cy="41.4" r="2.7"/><circle class="petal-core" cx="22.2" cy="38.7" r="1.5"/></g>
+<g class="floret-unit"><circle class="petal c2" cx="-45.8" cy="-15.0" r="2.7"/><circle class="petal c2" cx="-42.3" cy="-16.3" r="2.7"/><circle class="petal c2" cx="-41.0" cy="-12.7" r="2.7"/><circle class="petal c2" cx="-44.5" cy="-11.4" r="2.7"/><circle class="petal-core" cx="-43.4" cy="-13.8" r="1.5"/></g>
+    </symbol>
+  </defs>
+</svg>
+
+<nav class="navbar">
+
+  <!-- decorative blooms bleeding from the bar -->
+  <svg class="deco-bloom deco-bloom--right" viewBox="-50 -50 100 100" aria-hidden="true"><use href="#hydrangeaBloom"/></svg>
+  <svg class="deco-bloom deco-bloom--left" viewBox="-50 -50 100 100" aria-hidden="true"><use href="#hydrangeaBloom"/></svg>
+
+  <div class="navbar-inner">
+
+    <a href="#" class="brand">
+      <svg class="brand-bloom" viewBox="-50 -50 100 100" aria-hidden="true"><use href="#hydrangeaBloom"/></svg>
+      <span class="brand-name">Ajisai<span class="brand-name-thin">Studio</span></span>
+    </a>
+
+    <button class="menu-toggle" aria-label="เปิดเมนู" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+
+    <ul class="nav-menu">
+      <li><a href="#home">หน้าแรก</a></li>
+      <li><a href="#about">เกี่ยวกับเรา</a></li>
+      <li><a href="#service">บริการ</a></li>
+      <li><a href="#work">ผลงาน</a></li>
+    </ul>
+
+    <a href="#contact" class="contact-btn" aria-label="ติดต่อเรา">
+      <svg viewBox="0 0 24 24" class="contact-icon" aria-hidden="true">
+        <path d="M4 5.5C4 4.67 4.67 4 5.5 4h3.17c.5 0 .94.32 1.1.8l1.2 3.6c.16.5 0 1.04-.4 1.37l-1.6 1.3a13.5 13.5 0 0 0 5.86 5.86l1.3-1.6c.33-.4.87-.56 1.37-.4l3.6 1.2c.48.16.8.6.8 1.1V19.5c0 .83-.67 1.5-1.5 1.5h-1C10.5 21 3 13.5 3 4.5v-1Z"/>
+      </svg>
+      <span class="contact-label">ติดต่อ</span>
+    </a>
+
+  </div>
+
+  <div class="bloom-edge" aria-hidden="true"></div>
+</nav>
+
+<section class="demo-canvas">
+  <div class="demo-text">
+    <p>เลื่อนเมาส์ไปที่เมนูหรือไอคอนติดต่อ เพื่อดูลูกเล่นการบานของดอกไฮเดรนเยีย</p>
+  </div>
+</section>
+
+<script>
+  const toggle = document.querySelector('.menu-toggle');
+  const menu = document.querySelector('.nav-menu');
+  toggle.addEventListener('click', () => {
+    const isOpen = menu.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', isOpen);
+  });
+</script>
+</body>
+</html>

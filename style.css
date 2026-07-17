@@ -1,0 +1,325 @@
+/* ==========================================================
+   Ajisai Studio — Hydrangea-inspired Navbar (โทนม่วงเข้ม)
+   Palette:
+   --lavender-mist : #F1EAFB  (พื้นอ่อน)
+   --lilac         : #C9AEEA  (ม่วงอ่อน)
+   --orchid        : #A876D9  (ม่วงกลาง)
+   --violet        : #8B5FCB  (ม่วงหลัก)
+   --deep-violet   : #5B3A8C  (ม่วงเข้ม / โลโก้ + hover)
+   --ink           : #362350  (ตัวอักษรหลัก)
+   --gold-core     : #F4E7A1  (เกสรดอก)
+   ========================================================== */
+
+:root {
+  --lavender-mist: #F1EAFB;
+  --lilac: #C9AEEA;
+  --orchid: #A876D9;
+  --violet: #8B5FCB;
+  --deep-violet: #5B3A8C;
+  --ink: #362350;
+  --white: #FFFFFF;
+  --gold-core: #F4E7A1;
+  --nav-height: 76px;
+
+  /* petal shade set used across every bloom */
+  --petal-c1: #EADCF9;
+  --petal-c2: #C9AEEA;
+  --petal-c3: #A876D9;
+  --petal-c4: #7A4FBF;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: 'Quicksand', sans-serif;
+  background: var(--lavender-mist);
+  color: var(--ink);
+}
+
+/* ---------- Navbar shell ---------- */
+
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  overflow: visible;
+  background: linear-gradient(120deg, var(--lilac) 0%, var(--orchid) 45%, var(--deep-violet) 100%);
+  box-shadow: 0 6px 26px rgba(91, 58, 140, 0.32);
+}
+
+.navbar-inner {
+  position: relative;
+  z-index: 2;
+  max-width: 1180px;
+  margin: 0 auto;
+  height: var(--nav-height);
+  padding: 0 28px;
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+/* ---------- Petal / floret shared styling ---------- */
+
+.petal { transform-origin: center; }
+.petal.c1 { fill: var(--petal-c1); }
+.petal.c2 { fill: var(--petal-c2); }
+.petal.c3 { fill: var(--petal-c3); }
+.petal.c4 { fill: var(--petal-c4); }
+.petal-core { fill: var(--gold-core); }
+
+/* ---------- Decorative full blooms bleeding off the bar ---------- */
+
+.deco-bloom {
+  position: absolute;
+  width: 150px;
+  height: 150px;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.85;
+  filter: drop-shadow(0 6px 10px rgba(91, 58, 140, 0.22));
+}
+
+.deco-bloom--right {
+  top: -58px;
+  right: 4%;
+}
+
+.deco-bloom--left {
+  top: -34px;
+  left: 12%;
+  width: 92px;
+  height: 92px;
+  opacity: 0.55;
+}
+
+@media (max-width: 860px) {
+  .deco-bloom--left { display: none; }
+  .deco-bloom--right { width: 100px; height: 100px; top: -34px; right: 8%; opacity: 0.7; }
+}
+
+/* ---------- Brand / logo ---------- */
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--white);
+  margin-right: auto;
+}
+
+.brand-bloom {
+  width: 46px;
+  height: 46px;
+  flex-shrink: 0;
+  overflow: visible;
+}
+
+.brand:hover .brand-bloom .petal {
+  animation: petal-breathe 1.6s ease-in-out infinite;
+}
+
+@keyframes petal-breathe {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.16); }
+}
+
+.brand-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 26px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  white-space: nowrap;
+}
+
+.brand-name-thin {
+  font-weight: 500;
+  font-style: italic;
+  opacity: 0.85;
+  margin-left: 4px;
+  font-size: 20px;
+}
+
+/* ---------- Menu ---------- */
+
+.nav-menu {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-menu li { position: relative; }
+
+.nav-menu a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  text-decoration: none;
+  color: var(--white);
+  font-weight: 600;
+  font-size: 15.5px;
+  padding: 10px 16px;
+  border-radius: 999px;
+  position: relative;
+  transition: background 0.3s ease, color 0.3s ease, transform 0.25s ease;
+}
+
+/* small bud that blooms into a 4-petal flower before each label on hover */
+.nav-menu a::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--gold-core);
+  opacity: 0;
+  transform: scale(0.4);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.nav-menu a:hover,
+.nav-menu a:focus-visible {
+  background: rgba(255, 255, 255, 0.24);
+  transform: translateY(-2px);
+  outline: none;
+}
+
+.nav-menu a:hover::before,
+.nav-menu a:focus-visible::before {
+  opacity: 1;
+  transform: scale(1);
+  box-shadow:
+    -7px 0 0 -1.5px rgba(255,255,255,0.9),
+    7px 0 0 -1.5px rgba(255,255,255,0.9),
+    0 -7px 0 -1.5px rgba(255,255,255,0.9),
+    0 7px 0 -1.5px rgba(255,255,255,0.9);
+}
+
+/* ---------- Contact button ---------- */
+
+.contact-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  color: var(--deep-violet);
+  background: var(--white);
+  font-weight: 700;
+  font-size: 14.5px;
+  padding: 9px 18px 9px 12px;
+  border-radius: 999px;
+  box-shadow: 0 4px 14px rgba(54, 35, 80, 0.3);
+  transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+  flex-shrink: 0;
+}
+
+.contact-btn:hover,
+.contact-btn:focus-visible {
+  transform: translateY(-2px) scale(1.04);
+  box-shadow: 0 8px 20px rgba(54, 35, 80, 0.38);
+  background: var(--gold-core);
+  outline: none;
+}
+
+.contact-icon {
+  width: 20px;
+  height: 20px;
+  fill: var(--deep-violet);
+  transition: transform 0.4s ease;
+}
+
+.contact-btn:hover .contact-icon {
+  transform: rotate(-12deg) scale(1.1);
+}
+
+/* ---------- Mobile toggle ---------- */
+
+.menu-toggle {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 38px;
+  height: 38px;
+  border: none;
+  background: rgba(255,255,255,0.22);
+  border-radius: 10px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.menu-toggle span {
+  width: 20px;
+  height: 2.5px;
+  margin: 0 auto;
+  background: var(--white);
+  border-radius: 2px;
+}
+
+/* ---------- Bloom edge (bottom border texture) ---------- */
+
+.bloom-edge {
+  position: relative;
+  z-index: 2;
+  height: 14px;
+  background:
+    radial-gradient(circle at 10px 0, var(--deep-violet) 6px, transparent 6.5px) repeat-x,
+    radial-gradient(circle at 24px 4px, var(--orchid) 4px, transparent 4.5px) repeat-x;
+  background-size: 28px 14px, 28px 14px;
+  opacity: 0.9;
+}
+
+/* ---------- Demo canvas (just to show the navbar in context) ---------- */
+
+.demo-canvas {
+  min-height: 40vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+}
+
+.demo-text {
+  max-width: 420px;
+  text-align: center;
+  color: var(--deep-violet);
+  font-size: 15px;
+  line-height: 1.7;
+  opacity: 0.75;
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 860px) {
+  .menu-toggle { display: flex; }
+
+  .nav-menu {
+    position: absolute;
+    top: var(--nav-height);
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: stretch;
+    background: var(--violet);
+    padding: 10px 20px 18px;
+    gap: 4px;
+    box-shadow: 0 10px 20px rgba(91,58,140,0.3);
+    display: none;
+    z-index: 3;
+  }
+
+  .nav-menu.open { display: flex; }
+
+  .nav-menu a { width: 100%; border-radius: 12px; }
+
+  .contact-label { display: none; }
+  .contact-btn { padding: 10px; }
+}
+
+@media (min-width: 861px) {
+  .nav-menu { display: flex !important; }
+}
