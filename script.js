@@ -1,261 +1,250 @@
-(() => {
-  "use strict";
+/* ==========================================================
+   0. Loading screen
+      - locks scroll immediately
+      - populates its own mini bubble/fish field
+      - animates a progress ring, then splits open (wave clip-path)
+        to reveal the site
+========================================================== */
+(function initLoader(){
+  const loader = document.getElementById('loader');
+  if (!loader) return;
 
-  /* ============================================================
-     Grading scale (100-point → 8-level Thai scale)
-     ============================================================ */
-  const SCALE = [
-    { min: 80, letter: "A",  point: 4.0, css: "grade-A" },
-    { min: 75, letter: "B+", point: 3.5, css: "grade-Bp" },
-    { min: 70, letter: "B",  point: 3.0, css: "grade-B" },
-    { min: 65, letter: "C+", point: 2.5, css: "grade-Cp" },
-    { min: 60, letter: "C",  point: 2.0, css: "grade-C" },
-    { min: 55, letter: "D+", point: 1.5, css: "grade-Dp" },
-    { min: 50, letter: "D",  point: 1.0, css: "grade-D" },
-    { min: 0,  letter: "F",  point: 0.0, css: "grade-F" },
-  ];
+  document.documentElement.style.overflow = 'hidden';
 
-  function gradeFor(score) {
-    if (score === null || Number.isNaN(score)) return null;
-    const s = Math.max(0, Math.min(100, score));
-    return SCALE.find((g) => s >= g.min);
+  const loaderBubbles = document.getElementById('loaderBubbles');
+  const loaderFish = document.getElementById('loaderFish');
+  const ringFill = document.getElementById('loaderRingFill');
+  const percentLabel = document.getElementById('loaderPercent');
+  const CIRC = 263.9;
+
+  /* small bubble field, local to the loader */
+  for (let i = 0; i < 16; i++){
+    const el = document.createElement('div');
+    el.className = 'bubble';
+    const size = 3 + Math.random() * 8;
+    el.style.setProperty('--bsize', size + 'px');
+    el.style.setProperty('--bx', Math.random() * 100 + 'vw');
+    el.style.setProperty('--bdur', (3 + Math.random() * 4) + 's');
+    el.style.setProperty('--bdelay', (-Math.random() * 6) + 's');
+    el.style.setProperty('--bdrift', (Math.random() * 30 - 15) + 'px');
+    loaderBubbles.appendChild(el);
   }
 
-  /* ============================================================
-     DOM refs
-     ============================================================ */
-  const listEl        = document.getElementById("subjectsList");
-  const rowTemplate    = document.getElementById("rowTemplate");
-  const addBtn         = document.getElementById("addSubjectBtn");
-  const emptyState     = document.getElementById("emptyState");
-
-  const gpaNumberEl    = document.getElementById("gpaNumber");
-  const gpaRingFg      = document.getElementById("gpaRingFg");
-  const totalCreditsEl = document.getElementById("totalCredits");
-  const totalSubjectsEl= document.getElementById("totalSubjects");
-  const mascotQuoteEl  = document.getElementById("mascotQuote");
-
-  const mascot   = document.getElementById("mascot");
-  const browL    = document.getElementById("browLeft");
-  const browR    = document.getElementById("browRight");
-  const mouth    = document.getElementById("mouth");
-  const pupilL   = mascot.querySelector("#eyeLeft .owl-pupil");
-  const pupilR   = mascot.querySelector("#eyeRight .owl-pupil");
-  const glintL   = mascot.querySelector("#eyeLeft .owl-glint");
-  const glintR   = mascot.querySelector("#eyeRight .owl-glint");
-  const mascotGlow = document.getElementById("mascotGlow");
-
-  const RING_CIRCUMFERENCE = 2 * Math.PI * 70; // r=70
-
-  /* ============================================================
-     Mood / expression presets
-     ============================================================ */
-  const BROW_L = {
-    neutral:   "M60 84 Q76 76 92 86",
-    happy:     "M58 88 Q76 74 94 88",
-    excellent: "M58 90 Q76 72 94 90",
-    sad:       "M58 78 Q76 88 94 82",
-  };
-  const BROW_R = {
-    neutral:   "M108 86 Q124 76 140 84",
-    happy:     "M106 88 Q124 74 142 88",
-    excellent: "M106 90 Q124 72 142 90",
-    sad:       "M106 82 Q124 88 142 78",
-  };
-  const MOUTH = {
-    neutral:   "M90 146 Q100 152 110 146",
-    happy:     "M88 144 Q100 158 112 144",
-    excellent: "M86 142 Q100 162 114 142",
-    sad:       "M90 152 Q100 142 110 152",
-  };
-
-  const QUOTES = {
-    empty:     "กรอกคะแนนวิชาแรกได้เลย ฮูก ๆ",
-    excellent: "สุดยอดไปเลย! เกรดเฉลี่ยระดับเกียรตินิยม 🎓",
-    happy:     "เก่งมาก ทำได้ดีเลยนะ!",
-    neutral:   "ก็ยังพอไหวอยู่นะ สู้ ๆ อีกนิด",
-    sad:       "ยังพอมีเวลาปรับปรุงนะ อย่าเพิ่งท้อ",
-  };
-
-  let moodTimer = null;
-
-  function setMood(mood) {
-    mascot.classList.remove("mood-neutral", "mood-happy", "mood-sad", "mood-excellent");
-    mascot.classList.add(`mood-${mood}`);
-    browL.setAttribute("d", BROW_L[mood]);
-    browR.setAttribute("d", BROW_R[mood]);
-    mouth.setAttribute("d", MOUTH[mood]);
-
-    const glowColors = {
-      neutral: "#f0b859",
-      happy: "#f0b859",
-      excellent: "#5fd4c4",
-      sad: "#e2718f",
-    };
-    mascotGlow.style.background = `radial-gradient(circle, ${glowColors[mood]}33 0%, transparent 70%)`;
-
-    mascotQuoteEl.style.opacity = 0;
-    clearTimeout(moodTimer);
-    moodTimer = setTimeout(() => {
-      mascotQuoteEl.textContent = QUOTES[mood] ?? QUOTES.neutral;
-      mascotQuoteEl.style.opacity = 1;
-    }, 180);
+  /* a couple of fish darting past while the ring fills */
+  for (let i = 0; i < 4; i++){
+    const el = document.createElement('div');
+    const reverse = Math.random() > 0.5;
+    el.className = 'fish' + (reverse ? ' reverse' : '');
+    el.innerHTML = fishMarkup();
+    el.style.setProperty('--fsize', (26 + Math.random() * 20) + 'px');
+    el.style.setProperty('--fy', (15 + Math.random() * 60) + 'vh');
+    el.style.setProperty('--fdur', (5 + Math.random() * 4) + 's');
+    el.style.setProperty('--fdelay', (-Math.random() * 5) + 's');
+    loaderFish.appendChild(el);
   }
 
-  function moodForGpa(gpa, hasRows) {
-    if (!hasRows) return "neutral";
-    if (gpa >= 3.5) return "excellent";
-    if (gpa >= 3.0) return "happy";
-    if (gpa >= 2.0) return "neutral";
-    return "sad";
-  }
+  /* animate 0 -> 100%, tied loosely to real page load plus a
+     minimum duration so the scene has time to be seen */
+  let progress = 0;
+  let pageLoaded = false;
+  window.addEventListener('load', () => { pageLoaded = true; });
 
-  /* Eyes follow the GPA ring a little, just for charm */
-  function nudgeEyes(gpa) {
-    const t = Math.max(0, Math.min(1, gpa / 4));
-    const dx = (t - 0.5) * 6;
-    pupilL.style.transform = `translate(${dx}px, 0)`;
-    pupilR.style.transform = `translate(${dx}px, 0)`;
-    glintL.style.transform = `translate(${dx}px, 0)`;
-    glintR.style.transform = `translate(${dx}px, 0)`;
-  }
+  const start = performance.now();
+  const MIN_MS = 2600;
 
-  /* ============================================================
-     Row management
-     ============================================================ */
-  function addRow(prefill) {
-    const frag = rowTemplate.content.cloneNode(true);
-    const row = frag.querySelector(".subject-row");
+  function tick(now){
+    const elapsed = now - start;
+    const timeShare = Math.min(elapsed / MIN_MS, 1);
+    const target = pageLoaded ? 100 : Math.min(92, timeShare * 92);
+    progress += (target - progress) * 0.12;
+    if (target === 100 && progress > 98) progress = 100;
 
-    const nameInput   = row.querySelector(".input-name");
-    const scoreInput  = row.querySelector(".input-score");
-    const creditInput = row.querySelector(".input-credit");
-    const delBtn      = row.querySelector(".btn-del");
+    const shown = Math.round(progress);
+    if (ringFill) ringFill.style.strokeDashoffset = CIRC * (1 - progress / 100);
+    if (percentLabel) percentLabel.textContent = shown + '%';
 
-    if (prefill) {
-      nameInput.value = prefill.name ?? "";
-      scoreInput.value = prefill.score ?? "";
-      creditInput.value = prefill.credit ?? "";
-    }
-
-    [nameInput, scoreInput, creditInput].forEach((el) => {
-      el.addEventListener("input", recalc);
-    });
-
-    delBtn.addEventListener("click", () => {
-      row.classList.add("row-remove");
-      row.addEventListener("animationend", () => {
-        row.remove();
-        recalc();
-      }, { once: true });
-    });
-
-    listEl.appendChild(row);
-    recalc();
-    return row;
-  }
-
-  function updateRowBadge(row) {
-    const score = parseFloat(row.querySelector(".input-score").value);
-    const badge = row.querySelector(".grade-badge");
-    const g = gradeFor(score);
-
-    badge.classList.remove(
-      "grade-pending", "grade-A", "grade-Bp", "grade-B",
-      "grade-Cp", "grade-C", "grade-Dp", "grade-D", "grade-F"
-    );
-
-    if (!g) {
-      badge.classList.add("grade-pending");
-      badge.textContent = "—";
+    if (progress >= 99.5 && elapsed >= MIN_MS){
+      finishLoader();
       return;
     }
-    badge.classList.add(g.css);
-    badge.textContent = g.letter;
-    badge.classList.remove("just-set");
-    // restart animation
-    void badge.offsetWidth;
-    badge.classList.add("just-set");
+    requestAnimationFrame(tick);
   }
+  requestAnimationFrame(tick);
 
-  /* ============================================================
-     Recalculate GPA + summary + mascot
-     ============================================================ */
-  function recalc() {
-    const rows = Array.from(listEl.querySelectorAll(".subject-row"));
-
-    emptyState.hidden = rows.length !== 0;
-
-    let weightedSum = 0;
-    let totalCredits = 0;
-    let gradedSubjects = 0;
-
-    rows.forEach((row) => {
-      updateRowBadge(row);
-
-      const score = parseFloat(row.querySelector(".input-score").value);
-      const credit = parseFloat(row.querySelector(".input-credit").value);
-      const g = gradeFor(score);
-
-      if (g && !Number.isNaN(credit) && credit > 0) {
-        weightedSum += g.point * credit;
-        totalCredits += credit;
-        gradedSubjects += 1;
-      }
-    });
-
-    const gpa = totalCredits > 0 ? weightedSum / totalCredits : 0;
-
-    // Animate GPA number count-up
-    animateNumber(gpaNumberEl, gpa);
-
-    // Animate ring
-    const ratio = Math.max(0, Math.min(1, gpa / 4));
-    const offset = RING_CIRCUMFERENCE * (1 - ratio);
-    gpaRingFg.style.strokeDasharray = String(RING_CIRCUMFERENCE);
-    gpaRingFg.style.strokeDashoffset = String(offset);
-    gpaRingFg.style.stroke =
-      gpa >= 3.5 ? "var(--teal)" : gpa >= 2.0 ? "var(--gold)" : "var(--rose)";
-
-    totalCreditsEl.textContent = totalCredits % 1 === 0 ? totalCredits : totalCredits.toFixed(1);
-    totalSubjectsEl.textContent = String(rows.length);
-
-    const mood = moodForGpa(gpa, gradedSubjects > 0);
-    setMood(mood);
-    nudgeEyes(gpa);
+  function finishLoader(){
+    if (ringFill) ringFill.style.strokeDashoffset = 0;
+    if (percentLabel) percentLabel.textContent = '100%';
+    loader.classList.add('is-exit');
+    document.documentElement.style.overflow = '';
+    window.setTimeout(() => {
+      loader.classList.add('is-hidden');
+    }, 1250);
   }
-
-  /* Small ease-out count-up animation for the GPA number */
-  let numberAnimFrame = null;
-  function animateNumber(el, target) {
-    const start = parseFloat(el.dataset.value || "0");
-    const duration = 500;
-    const t0 = performance.now();
-
-    cancelAnimationFrame(numberAnimFrame);
-    function step(now) {
-      const p = Math.min(1, (now - t0) / duration);
-      const eased = 1 - Math.pow(1 - p, 3);
-      const val = start + (target - start) * eased;
-      el.textContent = val.toFixed(2);
-      if (p < 1) {
-        numberAnimFrame = requestAnimationFrame(step);
-      } else {
-        el.dataset.value = String(target);
-      }
-    }
-    numberAnimFrame = requestAnimationFrame(step);
-  }
-
-  /* ============================================================
-     Init
-     ============================================================ */
-  addBtn.addEventListener("click", () => addRow());
-
-  // Seed with a couple of example rows so the page feels alive
-  addRow({ name: "คณิตศาสตร์", score: 78, credit: 3 });
-  addRow({ name: "ภาษาอังกฤษ", score: 88, credit: 2 });
-
-  setMood("neutral");
-  recalc();
 })();
+
+/* ==========================================================
+   Reusable markup builders
+========================================================== */
+function jellyMarkup(){
+  return `
+    <div class="jelly__bell"></div>
+    <div class="jelly__tentacles">
+      <span style="--td:0s"></span>
+      <span style="--td:.2s"></span>
+      <span style="--td:.4s"></span>
+      <span style="--td:.6s"></span>
+    </div>`;
+}
+
+function jellyMiniMarkup(){
+  return `
+    <div class="jelly-mini">
+      <div class="jelly-mini__bell"></div>
+      <div class="jelly-mini__tentacles">
+        <span style="--td:0s"></span>
+        <span style="--td:.2s"></span>
+        <span style="--td:.4s"></span>
+      </div>
+    </div>`;
+}
+
+function fishMarkup(){
+  return `
+    <svg viewBox="0 0 60 30">
+      <path class="fish__tail" d="M6,15 L-8,4 L-8,26 Z" transform="translate(8,0)"/>
+      <ellipse class="fish__body" cx="34" cy="15" rx="22" ry="10"/>
+      <circle cx="50" cy="12" r="1.6" fill="#06121c"/>
+    </svg>`;
+}
+
+/* ==========================================================
+   1. Ambient jellyfish field (rising + swaying)
+========================================================== */
+const jellyField = document.getElementById('jellyField');
+const JELLY_COUNT = window.innerWidth < 700 ? 4 : 8;
+const jellies = [];
+
+for (let i = 0; i < JELLY_COUNT; i++){
+  const el = document.createElement('div');
+  el.className = 'jelly';
+  el.innerHTML = jellyMarkup();
+
+  const size = 40 + Math.random() * 46;
+  el.style.setProperty('--jsize', size + 'px');
+  el.style.setProperty('--jx', Math.random() * 92 + 'vw');
+  el.style.setProperty('--jdur', (14 + Math.random() * 12) + 's');
+  el.style.setProperty('--jsway', (4 + Math.random() * 3) + 's');
+  el.style.setProperty('--jdelay', (-Math.random() * 20) + 's');
+
+  jellyField.appendChild(el);
+  jellies.push(el);
+}
+
+/* fill decorative mini slots (about + work cards) */
+document.querySelectorAll('[data-jelly-mini]').forEach(slot => {
+  slot.innerHTML = jellyMiniMarkup();
+});
+
+/* ==========================================================
+   2. Ambient fish field (swimming across, two lanes)
+========================================================== */
+const fishField = document.getElementById('fishField');
+const FISH_COUNT = window.innerWidth < 700 ? 4 : 7;
+
+for (let i = 0; i < FISH_COUNT; i++){
+  const el = document.createElement('div');
+  const reverse = Math.random() > 0.5;
+  el.className = 'fish' + (reverse ? ' reverse' : '');
+  el.innerHTML = fishMarkup();
+
+  const size = 28 + Math.random() * 26;
+  el.style.setProperty('--fsize', size + 'px');
+  el.style.setProperty('--fy', Math.random() * 90 + 'vh');
+  el.style.setProperty('--fdur', (16 + Math.random() * 14) + 's');
+  el.style.setProperty('--fdelay', (-Math.random() * 20) + 's');
+
+  fishField.appendChild(el);
+}
+
+/* ==========================================================
+   3. Rising bubbles
+========================================================== */
+const bubbleField = document.getElementById('bubbleField');
+const BUBBLE_COUNT = window.innerWidth < 700 ? 12 : 22;
+
+for (let i = 0; i < BUBBLE_COUNT; i++){
+  const el = document.createElement('div');
+  el.className = 'bubble';
+
+  const size = 4 + Math.random() * 10;
+  el.style.setProperty('--bsize', size + 'px');
+  el.style.setProperty('--bx', Math.random() * 100 + 'vw');
+  el.style.setProperty('--bdur', (7 + Math.random() * 8) + 's');
+  el.style.setProperty('--bdelay', (-Math.random() * 15) + 's');
+  el.style.setProperty('--bdrift', (Math.random() * 40 - 20) + 'px');
+
+  bubbleField.appendChild(el);
+}
+
+/* ==========================================================
+   4. Mouse-reactive animation
+      - hero photo tilts gently toward the cursor
+      - nearby jellyfish "pulse" (glow + spread tentacles) when the
+        cursor points near them
+========================================================== */
+const heroPhoto = document.getElementById('heroPhoto');
+let mouseX = window.innerWidth / 2;
+let mouseY = window.innerHeight / 2;
+let rafPending = false;
+
+window.addEventListener('mousemove', (e) => {
+  mouseX = e.clientX;
+  mouseY = e.clientY;
+
+  if (!rafPending){
+    rafPending = true;
+    requestAnimationFrame(updateScene);
+  }
+});
+
+function updateScene(){
+  rafPending = false;
+
+  const cx = window.innerWidth / 2;
+  const cy = window.innerHeight / 2;
+  const dx = (mouseX - cx) / cx;   // -1 .. 1
+  const dy = (mouseY - cy) / cy;   // -1 .. 1
+
+  if (heroPhoto){
+    const tiltY = dx * 8;
+    const tiltX = -dy * 6;
+    heroPhoto.style.transform = `rotateY(${tiltY}deg) rotateX(${tiltX}deg)`;
+  }
+
+  jellies.forEach(el => {
+    const rect = el.getBoundingClientRect();
+    const jx = rect.left + rect.width / 2;
+    const jy = rect.top + rect.height / 2;
+    const dist = Math.hypot(mouseX - jx, mouseY - jy);
+    el.classList.toggle('is-near', dist < 140);
+  });
+}
+
+/* ==========================================================
+   5. Scroll reveal for section content
+========================================================== */
+const revealTargets = document.querySelectorAll(
+  '.about__text, .about__jelly, .section-title, .work-card, .contact__jelly, .contact__desc, .social-row, .contact__email'
+);
+revealTargets.forEach(el => el.classList.add('reveal'));
+
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting){
+      entry.target.classList.add('is-visible');
+      io.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.15 });
+
+revealTargets.forEach(el => io.observe(el));
