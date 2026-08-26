@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Warakorn Saithong — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ============ LOADING SCREEN ============ -->
+<div class="loader" id="loader">
+  <div class="loader__scene">
+
+    <div class="loader__godrays" aria-hidden="true"></div>
+    <div class="loader__rays" aria-hidden="true"></div>
+
+    <div class="loader__schools" id="loaderSchools" aria-hidden="true"></div>
+    <div class="loader__jellies" id="loaderJellies" aria-hidden="true"></div>
+
+    <div class="loader__content">
+      <p class="loader__eyebrow">DIVING IN</p>
+      <h2 class="loader__name">Warakorn Saithong</h2>
+
+      <div class="loader__ring">
+        <svg viewBox="0 0 100 100">
+          <circle class="loader__ring-track" cx="50" cy="50" r="42"/>
+          <circle class="loader__ring-fill" id="loaderRingFill" cx="50" cy="50" r="42"/>
+        </svg>
+        <span class="loader__percent" id="loaderPercent">0%</span>
+      </div>
+
+      <p class="loader__hint">กำลังดำดิ่งสู่ก้นทะเล...</p>
+    </div>
+
+    <div class="loader__seabed" aria-hidden="true">
+      <div class="loader__sand"></div>
+      <div class="loader__sand-bubbles" id="loaderSandBubbles"></div>
+
+      <div class="loader__reef">
+        <div class="seagrass">
+          <span style="--h:56px; --d:0s"></span>
+          <span style="--h:76px; --d:.3s"></span>
+          <span style="--h:48px; --d:.6s"></span>
+        </div>
+        <div class="anemone anemone--pink">
+          <span></span><span></span><span></span><span></span><span></span><span></span>
+        </div>
+        <div class="coral2 coral2--branch"></div>
+        <div class="coral2 coral2--fan"></div>
+        <div class="starfish"></div>
+        <div class="coral2 coral2--brain"></div>
+        <div class="anemone anemone--purple">
+          <span></span><span></span><span></span><span></span><span></span>
+        </div>
+        <div class="coral2 coral2--branch coral2--branch2"></div>
+        <div class="seagrass seagrass--right">
+          <span style="--h:64px; --d:.2s"></span>
+          <span style="--h:44px; --d:.5s"></span>
+          <span style="--h:80px; --d:.1s"></span>
+        </div>
+        <div class="coral2 coral2--fan coral2--fan2"></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ============ AMBIENT AQUARIUM LAYERS ============ -->
+<div class="caustics" aria-hidden="true"></div>
+<div class="jelly-field" id="jellyField" aria-hidden="true"></div>
+<div class="fish-field" id="fishField" aria-hidden="true"></div>
+<div class="bubble-field" id="bubbleField" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+
+<header class="nav">
+  <a href="#top" class="nav__mark">灯 <span>Warakorn Saithong</span></a>
+  <nav class="nav__links">
+    <a href="#about">เกี่ยวกับ</a>
+    <a href="#profile">ประวัติส่วนตัว</a>
+    <a href="#education">ประวัติการศึกษา</a>
+    <a href="#certificates">เกียรติบัตร</a>
+    <a href="#activities">กิจกรรม</a>
+    <a href="#contact">ติดต่อ</a>
+  </nav>
+</header>
+
+<main>
+
+  <!-- ============ HERO ============ -->
+  <section class="hero" id="top">
+    <div class="hero__stem" aria-hidden="true"></div>
+
+    <div class="hero__content">
+      <p class="eyebrow">DEEP BLUE AQUARIUM &nbsp;·&nbsp; PORTFOLIO 2026</p>
+      <h1 class="hero__title">
+        Warakorn Saithong<br>
+        <em>Portfolio</em>
+      </h1>
+      <p class="hero__desc">
+        แฟ้มสะสมผลงาน
+      </p>
+      <div class="hero__actions">
+        <a href="#profile" class="btn btn--primary">ดูประวัติ</a>
+        <a href="#contact" class="btn btn--ghost">ติดต่อฉัน</a>
+      </div>
+    </div>
+
+   <div class="hero__photo-wrap" id="heroPhoto">
+  <img src="assets/4097.jpg" alt="hero__photo" class="hero__photo">
+  <div class="hero__photo-glow" aria-hidden="true"></div>
+</div>
+  </section>
+
+  <!-- ============ ABOUT ============ -->
+  <section class="about" id="about">
+    <div class="about__jelly" aria-hidden="true" data-jelly-mini></div>
+    <div class="about__text">
+      <p class="eyebrow">เกี่ยวกับฉัน</p>
+      <h2 class="section-title">คำว่าโอกาศไม่เคยมีเลข0<br>NRVRE GIVE UP Knight Of Destiny</h2>
+      <p>
+        สวัสดีครับ ผมชื่อ <strong>Warakorn Saithong</strong> —ผมเป็นคนร่าเริงและชอบการออกแบบเป็นอย่างมาก
+         ผมสนใจในด้านการออกแบบ UI/UX และการสร้างประสบการณ์ผู้ใช้ที่น่าประทับใจ 
+         ผมมีความสามารถในการวางแผนงาน การสร้างกราฟิกและโมชั่น และการสร้างเอกลักษณ์แบรนด์ที่โดดเด่น
+         แต่บางครั้งเพื่อนๆ ของผมก็บอกว่าผมบ้า เพราะผมชอบหยอกล้อแบบสนุกสนาน แต่ผมก็เชื่อว่าความสนุกสามารถสร้างแรงบันดาลใจและความคิดสร้างสรรค์ได้
+      </p>
+      <ul class="skills">
+        <li><span>UI / UX Design</span></li>
+        <li><span>Work Planning</span></li>
+        <li><span>Motion &amp; Graphics</span></li>
+        <li><span>Brand Identity</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ PROFILE (ประวัติส่วนตัว) ============ -->
+  <section class="profile" id="profile">
+    <p class="eyebrow eyebrow--center">แนะนำตัว</p>
+    <h2 class="section-title section-title--center">ประวัติส่วนตัว</h2>
+
+    <div class="profile-panel">
+      <div class="profile-panel__jelly" data-jelly-mini aria-hidden="true"></div>
+
+      <div class="profile-panel__photo">
+        <img src="assets/4098.jpg" alt="รูปประวัติส่วนตัว">
+      </div>
+
+      <div class="profile-panel__info">
+        <div class="profile-item">
+          <span class="profile-item__label">ชื่อ-นามสกุล</span>
+          <span class="profile-item__value">วรากร ทรายทอง</span>
+        </div>
+        <div class="profile-item">
+          <span class="profile-item__label">ชื่อเล่น</span>
+          <span class="profile-item__value">หมีพู</span>
+        </div>
+        <div class="profile-item">
+          <span class="profile-item__label">วัน/เดือน/ปีเกิด</span>
+          <span class="profile-item__value">14 เมษายน 2551</span>
+        </div>
+        <div class="profile-item">
+          <span class="profile-item__label">ที่อยู่</span>
+          <span class="profile-item__value">68 หมู่4 ตำบลดอนยอ อำเภอเมือง จังหวัดนครนายก</span>
+        </div>
+        <div class="profile-item">
+          <span class="profile-item__label">กำลังศึกษาอยู่</span>
+          <span class="profile-item__value">วิทยาลัยเทคนิคนครนายก</span>
+        </div>
+        <div class="profile-item">
+          <span class="profile-item__label">คติประจำใจ</span>
+          <span class="profile-item__value">แสงและเงาคือส่วนหนึ่งของชีวิต</span>
+        </div>
+        <div class="profile-item">
+          <span class="profile-item__label">งานอดิเรก</span>
+          <span class="profile-item__value">การวาดรูปในที่เงียบสงบ</span>
+        </div>
+        <div class="profile-item">
+          <span class="profile-item__label">ความสามารถพิเศษ</span>
+          <span class="profile-item__value">การจดจำเรื่องราวทีสำคัญ</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ EDUCATION (ประวัติการศึกษา) ============ -->
+  <section class="education" id="education">
+    <p class="eyebrow eyebrow--center">เส้นทางการเรียนรู้</p>
+    <h2 class="section-title section-title--center">ประวัติการศึกษา</h2>
+
+    <div class="edu-timeline">
+
+      <article class="edu-item">
+        <div class="edu-item__jelly" data-jelly-mini aria-hidden="true"></div>
+        <span class="edu-item__year">2020</span>
+        <h3>ระดับประถมศึกษา</h3>
+        <p>โรงเรียนเหรียญหัว</p>
+      </article>
+
+      <article class="edu-item">
+        <div class="edu-item__jelly" data-jelly-mini aria-hidden="true"></div>
+        <span class="edu-item__year">2023</span>
+        <h3>ระดับมัธยมศึกษาตอนต้น</h3>
+        <p>โรงเรียนวัดดอนยอ</p>
+      </article>
+
+      <article class="edu-item">
+        <div class="edu-item__jelly" data-jelly-mini aria-hidden="true"></div>
+        <span class="edu-item__year">2026</span>
+        <h3>ระดับมัธยมศึกษาตอนปลาย</h3>
+        <p>โรงเรียนนวมราชานุสรณ์ — แผนการเรียน ศิลปะและการงานอาชีพ</p>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ============ CERTIFICATES ============ -->
+  <section class="certificates" id="certificates">
+    <p class="eyebrow eyebrow--center">เกียรติประวัติ</p>
+    <h2 class="section-title section-title--center">เกียรติบัตร &amp; ใบรับรอง</h2>
+
+    <div class="cert-grid">
+
+      <article class="cert-card">
+        <div class="cert-card__image">
+          <img src="assets/S__5275652.jpg" alt="เกียรติบัตร 01">
+        </div>
+        <div class="cert-card__body">
+          <span class="cert-card__tag">2026</span>
+          <h3>ประกวดTu be Numberone</h3>
+          <p>การลงประกวด Tu be Numberone ประเภทเดือน ประจำผแนก เทคโนโลยี ธุรกิจ ดิจิทัล</p>
+        </div>
+      </article>
+
+      <article class="cert-card">
+        <div class="cert-card__image">
+          <img src="assets/S__5275654.jpg" alt="เกียรติบัตร 02">
+        </div>
+        <div class="cert-card__body">
+          <span class="cert-card__tag">2025</span>
+          <h3>แข่งขันงานศิลปะหัตถกรรม ครั้งที่73</h3>
+          <p>ได้รับรางวัลเหรียญเงิน ในรายการวาดเส้น (Drawings)</p>
+        </div>
+      </article>
+
+      <article class="cert-card">
+        <div class="cert-card__image">
+          <img src="assets/S__5275656.jpg" alt="เกียรติบัตร 03">
+        </div>
+        <div class="cert-card__body">
+          <span class="cert-card__tag">2025</span>
+          <h3>การป้องกันการค้ามนุษย์</h3>
+          <p>เข้าร่วมการอบรมส่งเสริมความรู้เพื่อป้องกันการค้ามนุษย์</p>
+        </div>
+      </article>
+
+      <article class="cert-card">
+        <div class="cert-card__image">
+          <img src="assets/S__5275657.jpg" alt="เกียรติบัตร 04">
+        </div>
+        <div class="cert-card__body">
+          <span class="cert-card__tag">2025</span>
+          <h3>เข้าร่วมค่าย สสส.</h3>
+          <p>ร่วมมือช่วยกันจัดนิทรรศการค่ายสังคม สื่อสารภาษาไทย สร้างสรรค์ผลงาน</p>
+        </div>
+      </article>
+
+      <article class="cert-card">
+        <div class="cert-card__image">
+          <img src="assets/S__5275658.jpg" alt="เกียรติบัตร 05">
+        </div>
+        <div class="cert-card__body">
+          <span class="cert-card__tag">2025</span>
+          <h3>แข่งขันกีฬาสีประเภทบาสเกตบอลชาย</h3>
+          <p>รางวัลรองชนะเลิศ กีฬา บาสเกตบอลชาย</p>
+        </div>
+      </article>
+
+      <article class="cert-card">
+        <div class="cert-card__image">
+          <img src="assets/S__5275653.jpg" alt="เกียรติบัตร 06">
+        </div>
+        <div class="cert-card__body">
+          <span class="cert-card__tag">2024</span>
+          <h3>นักเรียนประพฤติดี</h3>
+          <p>ได้รับรางวัลนักเรียนประพฤติดีประจำปี 2567</p>
+        </div>
+      </article>
+
+      <article class="cert-card">
+        <div class="cert-card__image">
+          <img src="assets/S__5275655.jpg" alt="เกียรติบัตร 07">
+        </div>
+        <div class="cert-card__body">
+          <span class="cert-card__tag">2024</span>
+          <h3>การประกวดสื่อวิดีทัศน์</h3>
+          <p>รางวัลรองชนะเลิศ รายการสื่อวิดีทัศน์ เนื่องในวันเฉลมพระชนมพรรษา สมเด็จพระนางเจ้าสิริกิติ์</p>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ============ ACTIVITIES ============ -->
+  <section class="activities" id="activities">
+    <p class="eyebrow eyebrow--center">บันทึกความทรงจำ</p>
+    <h2 class="section-title section-title--center">ภาพกิจกรรม</h2>
+
+    <div class="activity-grid">
+      <figure class="activity-item">
+        <img src="assets/LINE_ALBUM_กิจกรรมพี่รหัสน้องรหัส 69 📢🎊_260822_1.jpg" alt="กิจกรรม 01">
+        <figcaption>กิจกรรมพี่รหัสน้องรหัส </figcaption>
+      </figure>
+      <figure class="activity-item">
+        <img src="assets/messageImage_1787372038643.jpg" alt="กิจกรรม 02">
+        <figcaption>แข่งขันศิลปะหัตถกรรมรางวันเหรียญเงิน</figcaption>
+      </figure>
+      <figure class="activity-item">
+        <img src="assets/messageImage_1787372554413.jpg" alt="กิจกรรม 03">
+        <figcaption>ประกวดการทำพานไหว้ครู</figcaption>
+      </figure>
+      <figure class="activity-item">
+        <img src="assets/messageImage_1787372662293.jpg" alt="กิจกรรม 04">
+        <figcaption>ประกวด Tu be Numberone</figcaption>
+      </figure>
+      <figure class="activity-item">
+        <img src="assets/614537969_2638511146522911_8629128413570487169_n.jpg" alt="กิจกรรม 05">
+        <figcaption>การทำสแตนเชียร์กีฬาสีปี2568</figcaption>
+      </figure>
+      <figure class="activity-item">
+        <img src="assets/592254179_779372941774670_6445179690789598188_n.jpg" alt="กิจกรรม 06">
+        <figcaption>จัดทำบอร์ดหน้าห้องเรียน</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ============ CONTACT ============ -->
+  <section class="contact" id="contact">
+    <div class="contact__jelly" id="contactJelly" aria-hidden="true">
+      <div class="jelly-static">
+        <div class="jelly-static__bell"></div>
+        <div class="jelly-static__tentacles">
+          <span style="--td:0s"></span>
+          <span style="--td:.2s"></span>
+          <span style="--td:.4s"></span>
+          <span style="--td:.6s"></span>
+          <span style="--td:.8s"></span>
+        </div>
+      </div>
+    </div>
+
+    <p class="eyebrow eyebrow--center">พร้อมคุยกับคุณ</p>
+    <h2 class="section-title section-title--center">ช่องทางการติดต่อเพิ่มเติม</h2>
+    <p class="contact__desc">
+      สอบถามรายละเอียดเพิ่มเติมเกี่ยวกับผลงานของฉัน หรือหากคุณสนใจร่วมงานกับฉัน สามารถติดต่อผ่านช่องทางด้านล่างนี้ได้เลย
+    </p>
+
+    <div class="social-row">
+      <a href="https://facebook.com/" target="_blank" rel="noopener" class="social-btn">
+        <svg viewBox="0 0 24 24" class="social-icon"><path d="M15 3h-3a5 5 0 0 0-5 5v3H4v4h3v9h4v-9h3.2l.8-4H11V8a1 1 0 0 1 1-1h3z"/></svg>
+        <span>Facebook</span>
+      </a>
+      <a href="https://www.instagram.com/warakorn_zzzo/" target="_blank" rel="noopener" class="social-btn">
+        <svg viewBox="0 0 24 24" class="social-icon"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="17.4" cy="6.6" r="1.1"/></svg>
+        <span>Instagram</span>
+      </a>
+      <a href="https://www.tiktok.com/@sakuraa23370?is_from_webapp=1&sender_device=pc/" target="_blank" rel="noopener" class="social-btn">
+        <svg viewBox="0 0 24 24" class="social-icon"><path d="M14 3v10.5a2.5 2.5 0 1 1-2-2.45V9a4.5 4.5 0 1 0 4 4.47V8.2a6.4 6.4 0 0 0 4 1.4V7.5a4.2 4.2 0 0 1-4-4.5z"/></svg>
+        <span>TikTok</span>
+      </a>
+    </div>
+
+    
+  </section>
+
+</main>
+
+<footer class="footer">
+  <span>© 2026 Warakorn Saithong</span>
+  <span class="footer__dot">✦</span>
+  <span>ออกแบบด้วยแสงและสายน้ำ</span>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
